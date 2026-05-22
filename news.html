@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Новости — ТНС Энерго Ростов-на-Дону</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .news-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 20px;
+    }
+    .news-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+      transition: box-shadow 0.2s, transform 0.2s;
+      display: flex;
+      flex-direction: column;
+    }
+    .news-card:hover {
+      box-shadow: 0 6px 24px rgba(45,177,59,0.12);
+      transform: translateY(-2px);
+    }
+    .news-card-header {
+      background: linear-gradient(135deg, #1a3320, #2db13b22);
+      padding: 16px 20px 12px;
+      border-bottom: 2px solid var(--green);
+    }
+    .news-date {
+      font-size: 11px;
+      color: var(--green);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .news-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--black);
+      margin-top: 6px;
+      line-height: 1.4;
+    }
+    .news-body {
+      padding: 16px 20px;
+      flex: 1;
+    }
+    .news-preview {
+      font-size: 13px;
+      color: var(--gray);
+      line-height: 1.7;
+    }
+    .news-full {
+      font-size: 13px;
+      color: #444;
+      line-height: 1.7;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+      display: none;
+    }
+    .news-full.open { display: block; }
+    .news-footer {
+      padding: 12px 20px;
+      border-top: 1px solid var(--border);
+      background: var(--gray-light);
+    }
+    .btn-show {
+      background: var(--green);
+      color: white;
+      border: none;
+      padding: 7px 16px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: 'Montserrat', sans-serif;
+      transition: background 0.2s;
+    }
+    .btn-show:hover { background: var(--green-dark); }
+    .tag {
+      display: inline-block;
+      background: var(--green-light);
+      color: var(--green-dark);
+      font-size: 10px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-right: 6px;
+      margin-bottom: 8px;
+    }
+  </style>
+</head>
+<body>
+
+<aside class="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-icon" style="width:44px;height:44px;font-size:18px;border-radius:8px;display:flex;align-items:center;justify-content:center;background:var(--green);color:white;font-weight:900;">ТНС</div>
+    <div class="sidebar-logo-text" style="margin-top:8px;">ТНС Энерго<br>Ростов-на-Дону</div>
+    <div class="sidebar-logo-sub">ПАО</div>
+  </div>
+  <nav class="sidebar-nav">
+    <a href="index.html"><span class="nav-icon">🏢</span> О компании</a>
+    <a href="news.html" class="active"><span class="nav-icon">📰</span> Новости</a>
+    <a href="currency.html"><span class="nav-icon">💱</span> Курс валют</a>
+    <a href="contacts.html"><span class="nav-icon">📍</span> Контакты</a>
+    <a href="video.html"><span class="nav-icon">🎬</span> Видео</a>
+  </nav>
+  <div class="sidebar-footer">© 2026 ПАО «ТНС энерго Ростов-на-Дону»</div>
+</aside>
+
+<div class="main">
+  <div class="page-header">
+    <h1>Новости</h1>
+    <span style="font-size:12px;color:var(--gray);">Актуальная информация о компании</span>
+  </div>
+
+  <div class="page-content">
+
+    <div class="news-grid" id="newsGrid">
+
+      <div class="news-card">
+        <div class="news-card-header">
+          <div class="news-date">12 ноября 2024</div>
+          <div class="news-title">ТНС энерго Ростов-на-Дону обновляет мобильное приложение</div>
+        </div>
+        <div class="news-body">
+          <span class="tag">Сервисы</span>
+          <p class="news-preview">Компания выпустила обновлённую версию мобильного приложения с новым дизайном и расширенными возможностями для клиентов.</p>
+          <div class="news-full">
+            В обновлённом приложении появился раздел «История платежей» с удобной фильтрацией по датам. Теперь пользователи могут в одно нажатие передать показания приборов учёта, просмотреть начисления за любой период и оплатить счёт без комиссии. Отдельно реализована функция push-уведомлений о приближении даты оплаты. Приложение доступно для скачивания в Google Play и App Store.
+          </div>
+        </div>
+        <div class="news-footer">
+          <button class="btn-show" onclick="toggleNews(this)">Показать полностью</button>
+        </div>
+      </div>
+
+      <div class="news-card">
+        <div class="news-card-header">
+          <div class="news-date">28 октября 2024</div>
+          <div class="news-title">Компания завершила подготовку к отопительному сезону 2024–2025</div>
+        </div>
+        <div class="news-body">
+          <span class="tag">Инфраструктура</span>
+          <p class="news-preview">ТНС энерго Ростов-на-Дону совместно с сетевыми организациями завершила комплекс мероприятий по подготовке к зимнему периоду.</p>
+          <div class="news-full">
+            В рамках подготовки к отопительному сезону были проведены плановые проверки приборов учёта у более чем 120 тысяч потребителей. Специалисты компании провели обследование электрооборудования в 46 производственных участках. Особое внимание уделялось социально значимым объектам — больницам, школам и детским садам. Надёжность электроснабжения в зимний период обеспечивается совместной работой с Филиалом ПАО «Россети Юг» — «Ростовэнерго».
+          </div>
+        </div>
+        <div class="news-footer">
+          <button class="btn-show" onclick="toggleNews(this)">Показать полностью</button>
+        </div>
+      </div>
+
+      <div class="news-card">
+        <div class="news-card-header">
+          <div class="news-date">15 октября 2024</div>
+          <div class="news-title">Единый контактный центр переходит на расширенный режим работы</div>
+        </div>
+        <div class="news-body">
+          <span class="tag">Обслуживание</span>
+          <p class="news-preview">С 1 ноября 2024 года операторы Единого контактного центра будут принимать звонки с 8:00 до 20:00 в будние дни.</p>
+          <div class="news-full">
+            Увеличение времени работы операторов связано с ростом числа обращений в осенне-зимний период. Голосовой помощник по-прежнему доступен круглосуточно по номеру 8 (863) 286-86-80. Для жителей сельских населённых пунктов сохраняется бесплатная линия 8 (800) 301-16-34. В контактном центре можно узнать баланс лицевого счёта, передать показания, уточнить тарифы и получить консультацию по любому вопросу.
+          </div>
+        </div>
+        <div class="news-footer">
+          <button class="btn-show" onclick="toggleNews(this)">Показать полностью</button>
+        </div>
+      </div>
+
+      <div class="news-card">
+        <div class="news-card-header">
+          <div class="news-date">3 октября 2024</div>
+          <div class="news-title">ТНС энерго Ростов-на-Дону вошла в тройку лидеров по качеству обслуживания</div>
+        </div>
+        <div class="news-body">
+          <span class="tag">Достижения</span>
+          <p class="news-preview">По итогам ежегодного рейтинга энергосбытовых компаний России, ПАО «ТНС энерго Ростов-на-Дону» заняла третье место в категории «Качество клиентского сервиса».</p>
+          <div class="news-full">
+            Рейтинг составляется на основе опросов потребителей, анализа обращений и скорости их обработки. Компания набрала высокие баллы за внедрение цифровых сервисов, скорость ответа операторов и удобство мобильного приложения. Генеральный директор компании отметил, что повышение качества обслуживания является стратегическим приоритетом: «Мы продолжаем инвестировать в технологии, чтобы каждый клиент получал помощь быстро и удобно».
+          </div>
+        </div>
+        <div class="news-footer">
+          <button class="btn-show" onclick="toggleNews(this)">Показать полностью</button>
+        </div>
+      </div>
+
+      <div class="news-card">
+        <div class="news-card-header">
+          <div class="news-date">18 сентября 2024</div>
+          <div class="news-title">Изменение тарифов на электроэнергию с 1 января 2025 года</div>
+        </div>
+        <div class="news-body">
+          <span class="tag">Тарифы</span>
+          <p class="news-preview">Федеральная антимонопольная служба утвердила новые тарифы на электроэнергию для населения Ростовской области, которые вступят в силу с 1 января 2025 года.</p>
+          <div class="news-full">
+            Индексация тарифов проводится в соответствии с прогнозом социально-экономического развития. Для одноставочного тарифа изменение составит в пределах прогнозного уровня инфляции. Льготные категории граждан получат компенсацию через систему субсидий. Подробная информация о тарифах опубликована в разделе «Расчёты и оплата» на сайте rostov.tns-e.ru. Горячая линия по вопросам тарифообразования: 8 (863) 286-86-80.
+          </div>
+        </div>
+        <div class="news-footer">
+          <button class="btn-show" onclick="toggleNews(this)">Показать полностью</button>
+        </div>
+      </div>
+
+      <div class="news-card">
+        <div class="news-card-header">
+          <div class="news-date">5 сентября 2024</div>
+          <div class="news-title">Новое отделение открылось в Аксайском районе</div>
+        </div>
+        <div class="news-body">
+          <span class="tag">Инфраструктура</span>
+          <p class="news-preview">В г. Аксай по адресу ул. Гулаева, 126/21 открылся обновлённый центр обслуживания клиентов с расширенным перечнем услуг.</p>
+          <div class="news-full">
+            Новый офис оснащён современным оборудованием и системой электронной очереди. Клиенты могут получить полный спектр услуг: заключить или расторгнуть договор электроснабжения, установить или заменить прибор учёта, проконсультироваться по вопросам начислений. Офис работает с понедельника по пятницу с 8:00 до 17:00. Также в новом офисе установлены платёжные терминалы для оплаты без комиссии.
+          </div>
+        </div>
+        <div class="news-footer">
+          <button class="btn-show" onclick="toggleNews(this)">Показать полностью</button>
+        </div>
+      </div>
+
+      <div class="news-card">
+        <div class="news-card-header">
+          <div class="news-date">22 августа 2024</div>
+          <div class="news-title">ТНС энерго провела масштабную акцию по замене приборов учёта</div>
+        </div>
+        <div class="news-body">
+          <span class="tag">Услуги</span>
+          <p class="news-preview">В рамках программы модернизации приборного парка специалисты компании заменили более 15 000 устаревших счётчиков в частном секторе области.</p>
+          <div class="news-full">
+            Программа замены охватила 23 района Ростовской области. Устанавливаются современные интеллектуальные приборы учёта, которые автоматически передают показания в биллинговую систему. Это исключает необходимость самостоятельной передачи показаний и снижает риск ошибок в начислениях. Замена приборов проводится бесплатно для потребителей в рамках федеральной программы модернизации приборного парка.
+          </div>
+        </div>
+        <div class="news-footer">
+          <button class="btn-show" onclick="toggleNews(this)">Показать полностью</button>
+        </div>
+      </div>
+
+
+      <div class="news-card">
+        <div class="news-card-header">
+          <div class="news-date">10 июля 2024</div>
+          <div class="news-title">Компания сообщает о росте собираемости платежей до исторического максимума</div>
+        </div>
+        <div class="news-body">
+          <span class="tag">Финансы</span>
+          <p class="news-preview">По итогам первого полугодия 2024 года собираемость платежей за электроэнергию в Ростовской области достигла 98,7%, что является рекордным показателем за всю историю компании.</p>
+          <div class="news-full">
+            Росту показателя способствовало активное внедрение цифровых каналов оплаты. Доля онлайн-платежей выросла до 64% от общего числа транзакций. Среди физических лиц всё большую популярность набирает оплата через мобильное приложение без комиссии. Компания продолжает работу по снижению дебиторской задолженности и планирует внедрение новых инструментов напоминания о сроках оплаты.
+          </div>
+        </div>
+        <div class="news-footer">
+          <button class="btn-show" onclick="toggleNews(this)">Показать полностью</button>
+        </div>
+      </div>
+
+
+      <div class="news-card">
+        <div class="news-card-header">
+          <div class="news-date">25 июня 2024</div>
+          <div class="news-title">Акции компании RTSB включены в расчёт нового индекса Московской биржи</div>
+        </div>
+        <div class="news-body">
+          <span class="tag">Инвесторам</span>
+          <p class="news-preview">Акции ПАО «ТНС энерго Ростов-на-Дону» (тикер RTSB) включены в состав отраслевого индекса электроэнергетики Московской биржи.</p>
+          <div class="news-full">
+            Включение акций в индекс повышает интерес к бумагам со стороны институциональных инвесторов и паевых инвестиционных фондов, ориентированных на индексное инвестирование. По мнению аналитиков, это положительно скажется на ликвидности акций компании на бирже. С результатами работы компании можно ознакомиться в разделе «Акционерам и инвесторам» на сайте rostov.tns-e.ru.
+          </div>
+        </div>
+        <div class="news-footer">
+          <button class="btn-show" onclick="toggleNews(this)">Показать полностью</button>
+        </div>
+      </div>
+
+
+      <div class="news-card">
+        <div class="news-card-header">
+          <div class="news-date">14 мая 2024</div>
+          <div class="news-title">День энергетика: компания отметила профессиональный праздник</div>
+        </div>
+        <div class="news-body">
+          <span class="tag">Компания</span>
+          <p class="news-preview">В честь Дня российского предпринимательства компания провела торжественное мероприятие и наградила лучших сотрудников года.</p>
+          <div class="news-full">
+            На торжественной церемонии были отмечены сотрудники всех девяти межрайонных отделений. Грамоты и благодарности получили специалисты, обеспечивающие бесперебойную работу системы электроснабжения в самых отдалённых районах Ростовской области. Управляющий директор Светлана Алексеевна Ткаченко подчеркнула важность профессионализма каждого сотрудника в обеспечении надёжного энергоснабжения более 1,5 миллиона потребителей региона.
+          </div>
+        </div>
+        <div class="news-footer">
+          <button class="btn-show" onclick="toggleNews(this)">Показать полностью</button>
+        </div>
+      </div>
+
+
+      <div class="news-card">
+        <div class="news-card-header">
+          <div class="news-date">2 апреля 2024</div>
+          <div class="news-title">Запущен обновлённый раздел «Личный кабинет» с новым дизайном</div>
+        </div>
+        <div class="news-body">
+          <span class="tag">Сервисы</span>
+          <p class="news-preview">На сайте rostov.tns-e.ru заработал переработанный личный кабинет с улучшенным пользовательским интерфейсом и новыми функциями.</p>
+          <div class="news-full">
+            Обновлённый личный кабинет получил адаптивный дизайн для работы с мобильных устройств, функцию быстрой передачи показаний с главной страницы, интерактивные графики потребления электроэнергии по месяцам, а также возможность подписки на электронную квитанцию непосредственно из кабинета. Для входа используется номер лицевого счёта или номер телефона.
+          </div>
+        </div>
+        <div class="news-footer">
+          <button class="btn-show" onclick="toggleNews(this)">Показать полностью</button>
+        </div>
+      </div>
+
+      <div class="news-card">
+        <div class="news-card-header">
+          <div class="news-date">15 января 2024</div>
+          <div class="news-title">ТНС энерго Ростов-на-Дону подводит итоги 2023 года</div>
+        </div>
+        <div class="news-body">
+          <span class="tag">Итоги</span>
+          <p class="news-preview">Компания опубликовала годовой отчёт, согласно которому объём реализованной электроэнергии в 2023 году вырос на 4,2% по сравнению с предыдущим годом.</p>
+          <div class="news-full">
+            Рост объёма реализации обусловлен увеличением числа потребителей и расширением абонентской базы юридических лиц. Число подключённых физических лиц превысило 1,46 миллиона. Компания обслуживает более 83% рынка сбыта электроэнергии в Ростовской области. В 2024 году планируется дальнейшее развитие цифровых сервисов и расширение сети клиентских офисов.
+          </div>
+        </div>
+        <div class="news-footer">
+          <button class="btn-show" onclick="toggleNews(this)">Показать полностью</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<a href="#" id="btn-top" title="Наверх">↑</a>
+
+<script>
+  function toggleNews(btn) {
+    const card = btn.closest('.news-card');
+    const full = card.querySelector('.news-full');
+    full.classList.toggle('open');
+    btn.textContent = full.classList.contains('open') ? 'Скрыть' : 'Показать полностью';
+  }
+  const btn = document.getElementById('btn-top');
+  window.addEventListener('scroll', () => btn.classList.toggle('visible', window.scrollY > 300));
+  btn.addEventListener('click', e => { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+</script>
+</body>
+</html>

@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>О компании — ТНС Энерго Ростов-на-Дону</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-bottom: 40px;
+    }
+    @media (max-width: 900px) { .about-grid { grid-template-columns: 1fr; } }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin: 32px 0;
+    }
+    @media (max-width: 900px) { .stat-grid { grid-template-columns: 1fr 1fr; } }
+
+    .stat-card {
+      background: var(--green);
+      color: white;
+      border-radius: 8px;
+      padding: 24px;
+      text-align: center;
+    }
+    .stat-card .num {
+      font-size: 36px;
+      font-weight: 800;
+      display: block;
+      line-height: 1;
+    }
+    .stat-card .label {
+      font-size: 12px;
+      margin-top: 8px;
+      opacity: 0.9;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .timeline {
+      position: relative;
+      padding-left: 32px;
+      margin: 32px 0;
+    }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 8px;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: var(--green);
+    }
+    .timeline-item {
+      position: relative;
+      margin-bottom: 28px;
+    }
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -28px;
+      top: 6px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--green);
+      border: 2px solid white;
+      box-shadow: 0 0 0 2px var(--green);
+    }
+    .timeline-year {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--green);
+    }
+    .timeline-text {
+      font-size: 14px;
+      color: var(--gray);
+      margin-top: 4px;
+      line-height: 1.6;
+    }
+
+    .info-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+    .info-table td {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .info-table td:first-child {
+      font-weight: 600;
+      color: var(--gray);
+      width: 40%;
+    }
+
+    .about-img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      border-radius: 8px;
+      background: #1a3320;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 60px;
+    }
+
+    .logo-big {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .logo-icon {
+      width: 60px;
+      height: 60px;
+      background: var(--green);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      color: white;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+    .logo-text .name {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--black);
+      text-transform: uppercase;
+    }
+    .logo-text .sub {
+      font-size: 12px;
+      color: var(--gray);
+      margin-top: 2px;
+    }
+
+    .activity-list {
+      list-style: none;
+      padding: 0;
+    }
+    .activity-list li {
+      padding: 10px 0 10px 24px;
+      border-bottom: 1px solid var(--border);
+      font-size: 14px;
+      position: relative;
+      line-height: 1.5;
+    }
+    .activity-list li::before {
+      content: '⚡';
+      position: absolute;
+      left: 0;
+      top: 10px;
+    }
+    .activity-list li:last-child { border-bottom: none; }
+
+    .img-placeholder {
+      width: 100%;
+      height: 200px;
+      background: linear-gradient(135deg, #1a3320, #2db13b44);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--green);
+      font-size: 48px;
+      margin-bottom: 16px;
+    }
+
+    .highlight-box {
+      background: var(--green-light);
+      border-left: 4px solid var(--green);
+      padding: 16px 20px;
+      border-radius: 0 8px 8px 0;
+      margin: 24px 0;
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    p.body-text {
+      font-size: 14px;
+      line-height: 1.8;
+      color: #333;
+      margin-bottom: 16px;
+    }
+
+    h3.sub-title {
+      font-size: 16px;
+      font-weight: 700;
+      margin: 24px 0 12px;
+      color: var(--black);
+    }
+  </style>
+</head>
+<body>
+
+
+<aside class="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-icon" style="width:44px;height:44px;font-size:18px;border-radius:8px;display:flex;align-items:center;justify-content:center;background:var(--green);color:white;font-weight:900;">ТНС</div>
+    <div class="sidebar-logo-text" style="margin-top:8px;">ТНС Энерго<br>Ростов-на-Дону</div>
+    <div class="sidebar-logo-sub">ПАО</div>
+  </div>
+  <nav class="sidebar-nav">
+    <a href="index.html" class="active"><span class="nav-icon">🏢</span> О компании</a>
+    <a href="news.html"><span class="nav-icon">📰</span> Новости</a>
+    <a href="currency.html"><span class="nav-icon">💱</span> Курс валют</a>
+    <a href="contacts.html"><span class="nav-icon">📍</span> Контакты</a>
+    <a href="video.html"><span class="nav-icon">🎬</span> Видео</a>
+  </nav>
+  <div class="sidebar-footer">
+    © 2026 ПАО «ТНС энерго Ростов-на-Дону»<br>
+    Гарантирующий поставщик
+  </div>
+</aside>
+
+<div class="main">
+  <div class="page-header">
+    <h1>О компании</h1>
+    <a href="https://rostov.tns-e.ru" target="_blank" style="font-size:12px;color:var(--green);text-decoration:none;font-weight:600;">
+      🌐 rostov.tns-e.ru
+    </a>
+  </div>
+
+  <div class="page-content">
+
+    <div class="hero">
+      <h2>ПАО «ТНС Энерго<br><span>Ростов-на-Дону»</span></h2>
+      <p>Крупнейший поставщик электроэнергии в Ростовской области. Входит в Группу компаний «ТНС энерго» — одного из ведущих энергосбытовых холдингов России.</p>
+    </div>
+
+    <div class="logo-big">
+      <div class="logo-icon">ТНС</div>
+      <div class="logo-text">
+        <div class="name">ТНС Энерго Ростов-на-Дону</div>
+        <div class="sub">ПАО · ОГРН 1056164000023 · ИНН 6168002922</div>
+      </div>
+    </div>
+
+    <div class="highlight-box">
+      <strong>ПАО «ТНС энерго Ростов-на-Дону»</strong> — <em>гарантирующий поставщик</em> электрической энергии на территории <u>Ростовской области</u>. Компания входит в Группу компаний «ТНС энерго» и является одним из крупнейших энергосбытовых предприятий Южного федерального округа.
+    </div>
+
+  
+    <div class="section-title">Ключевые показатели</div>
+    <div class="stat-grid">
+      <div class="stat-card">
+        <span class="num">20+</span>
+        <div class="label">лет на рынке</div>
+      </div>
+      <div class="stat-card" style="background:#1a8a27;">
+        <span class="num">1,46 млн</span>
+        <div class="label">физических лиц</div>
+      </div>
+      <div class="stat-card">
+        <span class="num">58 тыс.</span>
+        <div class="label">юридических лиц</div>
+      </div>
+      <div class="stat-card" style="background:#1a8a27;">
+        <span class="num">83%</span>
+        <div class="label">охват рынка области</div>
+      </div>
+      <div class="stat-card">
+        <span class="num">9</span>
+        <div class="label">межрайонных отделений</div>
+      </div>
+      <div class="stat-card" style="background:#1a8a27;">
+        <span class="num">46</span>
+        <div class="label">производственных участков</div>
+      </div>
+    </div>
+
+    <div class="about-grid">
+      <div class="card">
+        <div class="section-title">Направления деятельности</div>
+        <ul class="activity-list">
+          <li>Приобретение электрической энергии на <strong>оптовом и розничных рынках</strong></li>
+          <li>Реализация (продажа) электрической энергии физическим и <em>юридическим лицам</em></li>
+          <li>Ведение договорной кампании и <u>контроль выполнения условий договора</u></li>
+          <li>Сохранение и расширение рынка сбыта электроэнергии</li>
+          <li>Разработка и проведение <strong>энергосберегающих мероприятий</strong></li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="section-title">Реквизиты</div>
+        <table class="info-table">
+          <tr><td>ИНН</td><td><strong>6168002922</strong></td></tr>
+          <tr><td>КПП</td><td>997650001</td></tr>
+          <tr><td>ОГРН</td><td>1056164000023</td></tr>
+          <tr><td>Р/С</td><td>40702810700000006181</td></tr>
+          <tr><td>Банк</td><td>ПАО КБ «Центр-инвест», г. Ростов-на-Дону</td></tr>
+          <tr><td>БИК</td><td>046015762</td></tr>
+          <tr><td>Уставный капитал</td><td>181 090 038,64 руб.</td></tr>
+          <tr><td>Телефон</td><td><a href="tel:88632868680" style="color:var(--green);">8 (863) 286-86-80</a></td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="section-title">История компании</div>
+    <p class="body-text">
+      ПАО «ТНС энерго Ростов-на-Дону» было образовано в <strong>2005 году</strong> в результате реформирования электроэнергетики Российской Федерации — путём реорганизации в форме выделения из ОАО РАО «ЕЭС России». С первых дней работы компания сосредоточилась на обеспечении надёжного и бесперебойного электроснабжения потребителей Ростовской области.
+    </p>
+
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-year">2005</div>
+        <div class="timeline-text">
+          Государственная регистрация Общества. Основное направление — <strong>обеспечение электроэнергией региона</strong>. Создание в ходе реформы электроэнергетики РФ.
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-year">2006–2010</div>
+        <div class="timeline-text">
+          Расширение сети обслуживания. Формирование <em>межрайонных отделений</em> по всей Ростовской области. Внедрение системы дистанционного обслуживания клиентов.
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-year">2012</div>
+        <div class="timeline-text">
+          Присвоение статуса <u>публичного акционерного общества</u>. Выход акций компании на Московскую биржу (тикер <strong>RTSB</strong>). Начало работы по привлечению частных инвесторов.
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-year">2015–2018</div>
+        <div class="timeline-text">
+          Запуск <strong>личного кабинета</strong> для физических лиц, мобильного приложения. Переход на электронные квитанции. Масштабная цифровизация сервисов обслуживания клиентов.
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-year">2020–настоящее время</div>
+        <div class="timeline-text">
+          Более <strong>20 лет</strong> поставки электроэнергии. Обслуживание <em>1,46 миллиона</em> физических лиц и свыше 58 тысяч юридических лиц. Охват более <u>83% рынка</u> Ростовской области.
+        </div>
+      </div>
+    </div>
+
+    <div class="about-grid" style="margin-top:40px;">
+      <div class="card">
+        <div class="section-title">Структура</div>
+        <p class="body-text">
+          В структуре компании действуют <strong>9 межрайонных отделений</strong> и <em>46 производственных участков</em>, расположенных в каждом административно-территориальном образовании Ростовской области. Это обеспечивает <u>доступность обслуживания</u> для всех жителей региона.
+        </p>
+        <h3 class="sub-title">Отделения:</h3>
+        <ul class="activity-list">
+          <li>Азовское отделение</li>
+          <li>Волгодонское отделение</li>
+          <li>Каменское отделение</li>
+          <li>Миллеровское отделение</li>
+          <li>Новочеркасское отделение</li>
+          <li>Ростовское отделение</li>
+          <li>Сальское отделение</li>
+          <li>Таганрогское отделение</li>
+          <li>Шахтинское отделение</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="section-title">Руководство</div>
+        <div class="img-placeholder">👤</div>
+        <p class="body-text">
+          <strong>Ткаченко Светлана Алексеевна</strong> — управляющий директор ПАО «ТНС энерго Ростов-на-Дону», заместитель генерального директора ПАО ГК «ТНС энерго».
+        </p>
+        <div class="highlight-box" style="margin-top:12px;">
+          Высшим органом управления является <strong>Общее собрание акционеров</strong>. В компании также действует <em>Совет директоров</em>.
+        </div>
+      </div>
+    </div>
+
+    <div class="section-title">Онлайн-сервисы</div>
+    <div class="about-grid">
+      <div class="card" style="background:var(--green-light);border-color:var(--green);">
+        <h3 class="sub-title" style="color:var(--green);">💻 Личный кабинет</h3>
+        <p class="body-text">Передача показаний, просмотр истории начислений, оплата онлайн без комиссии. Доступен на сайте <a href="https://rostov.tns-e.ru" style="color:var(--green);font-weight:700;">rostov.tns-e.ru</a></p>
+      </div>
+      <div class="card" style="background:var(--green-light);border-color:var(--green);">
+        <h3 class="sub-title" style="color:var(--green);">📱 Мобильное приложение</h3>
+        <p class="body-text">Удобное управление лицевым счётом со смартфона. Доступно для Android и iOS устройств.</p>
+      </div>
+      <div class="card" style="background:var(--green-light);border-color:var(--green);">
+        <h3 class="sub-title" style="color:var(--green);">📄 Электронная квитанция</h3>
+        <p class="body-text">Получение квитанции на e-mail. Экологично и удобно — <em>без бумажной документации</em>.</p>
+      </div>
+      <div class="card" style="background:var(--green-light);border-color:var(--green);">
+        <h3 class="sub-title" style="color:var(--green);">📞 Единый контактный центр</h3>
+        <p class="body-text">Голосовой помощник работает <strong>круглосуточно (24/7)</strong>. Телефон: <a href="tel:88632868680" style="color:var(--green);font-weight:700;">8 (863) 286-86-80</a></p>
+      </div>
+    </div>
+
+
+    <div class="card" style="background:linear-gradient(135deg,#0a1a0c,#1a3320);color:white;margin-top:16px;">
+      <div class="section-title" style="color:var(--green);border-color:var(--green);">Цель компании</div>
+      <p style="font-size:18px;font-weight:700;color:white;margin-bottom:12px;">
+        Лидерство на региональном рынке энергоснабжения и развитие компании в интересах акционеров и потребителей
+      </p>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:20px;">
+        <div style="text-align:center;">
+          <div style="font-size:32px;margin-bottom:8px;">🛡️</div>
+          <div style="color:var(--green);font-weight:700;font-size:13px;text-transform:uppercase;margin-bottom:4px;">Надёжность</div>
+          <div style="color:#aaa;font-size:12px;">Гарантирующий поставщик электроэнергии в Ростовской области</div>
+        </div>
+        <div style="text-align:center;">
+          <div style="font-size:32px;margin-bottom:8px;">⚙️</div>
+          <div style="color:var(--green);font-weight:700;font-size:13px;text-transform:uppercase;margin-bottom:4px;">Удобные сервисы</div>
+          <div style="color:#aaa;font-size:12px;">Личный кабинет, мобильное приложение, электронная квитанция</div>
+        </div>
+        <div style="text-align:center;">
+          <div style="font-size:32px;margin-bottom:8px;">🌐</div>
+          <div style="color:var(--green);font-weight:700;font-size:13px;text-transform:uppercase;margin-bottom:4px;">Развитая сеть</div>
+          <div style="color:#aaa;font-size:12px;">9 отделений, центры обслуживания в каждом районе области</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<a href="#" id="btn-top" title="Наверх">↑</a>
+
+<script>
+  const btn = document.getElementById('btn-top');
+  window.addEventListener('scroll', () => {
+    btn.classList.toggle('visible', window.scrollY > 300);
+  });
+  btn.addEventListener('click', e => {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+</script>
+
+</body>
+</html>

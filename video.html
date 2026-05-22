@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Видео — ТНС Энерго Ростов-на-Дону</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .video-main-wrap {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+      margin-bottom: 32px;
+    }
+    .video-main-wrap iframe {
+      width: 100%;
+      aspect-ratio: 16/9;
+      border: none;
+      display: block;
+    }
+    .video-caption {
+      padding: 20px 24px;
+      border-top: 2px solid var(--green);
+    }
+    .video-caption h2 {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--black);
+      margin-bottom: 6px;
+    }
+    .video-caption p {
+      font-size: 13px;
+      color: var(--gray);
+      line-height: 1.6;
+    }
+
+    .more-videos {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 20px;
+    }
+    .video-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+      transition: box-shadow 0.2s, transform 0.2s;
+    }
+    .video-card:hover {
+      box-shadow: 0 6px 24px rgba(45,177,59,0.12);
+      transform: translateY(-2px);
+    }
+    .video-card iframe {
+      width: 100%;
+      aspect-ratio: 16/9;
+      border: none;
+      display: block;
+    }
+    .video-card-info {
+      padding: 14px 16px;
+      border-top: 2px solid var(--green);
+    }
+    .video-card-info h4 {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--black);
+      line-height: 1.4;
+      margin-bottom: 4px;
+    }
+    .video-card-info span {
+      font-size: 11px;
+      color: var(--gray);
+    }
+  </style>
+</head>
+<body>
+
+<aside class="sidebar">
+  <div class="sidebar-logo">
+    <div style="width:44px;height:44px;font-size:18px;border-radius:8px;display:flex;align-items:center;justify-content:center;background:var(--green);color:white;font-weight:900;">ТНС</div>
+    <div class="sidebar-logo-text" style="margin-top:8px;">ТНС Энерго<br>Ростов-на-Дону</div>
+    <div class="sidebar-logo-sub">ПАО</div>
+  </div>
+  <nav class="sidebar-nav">
+    <a href="index.html"><span class="nav-icon">🏢</span> О компании</a>
+    <a href="news.html"><span class="nav-icon">📰</span> Новости</a>
+    <a href="currency.html"><span class="nav-icon">💱</span> Курс валют</a>
+    <a href="contacts.html"><span class="nav-icon">📍</span> Контакты</a>
+    <a href="video.html" class="active"><span class="nav-icon">🎬</span> Видео</a>
+  </nav>
+  <div class="sidebar-footer">© 2026 ПАО «ТНС энерго Ростов-на-Дону»</div>
+</aside>
+
+<div class="main">
+  <div class="page-header">
+    <h1>Видео</h1>
+    <span style="font-size:12px;color:var(--gray);">Официальные ролики о компании</span>
+  </div>
+
+  <div class="page-content">
+
+    <div class="section-title">Официальный ролик</div>
+
+    <div class="video-main-wrap">
+      <iframe
+        src="https://www.youtube.com/embed/JwpzMnSFptg?si=Y4Gbv4m2bEIktadl"
+        title="ТНС энерго Ростов-на-Дону"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allowfullscreen>
+      </iframe>
+      <div class="video-caption">
+        <h2>ПАО «ТНС энерго Ростов-на-Дону» — гарантирующий поставщик</h2>
+        <p>Официальный видеоролик компании. ТНС энерго Ростов-на-Дону — крупнейший поставщик электроэнергии для физических и юридических лиц Ростовской области. Обслуживает более 1,46 млн физических лиц и 58 тыс. юридических лиц.</p>
+      </div>
+    </div>
+
+
+  </div>
+</div>
+
+<a href="#" id="btn-top" title="Наверх">↑</a>
+
+<script>
+  const btn = document.getElementById('btn-top');
+  window.addEventListener('scroll', () => btn.classList.toggle('visible', window.scrollY > 300));
+  btn.addEventListener('click', e => { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+</script>
+</body>
+</html>

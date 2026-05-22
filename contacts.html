@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>ТНС энерго Ростов-на-Дону — Офисы на карте</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background: #f4f7fb;
+            padding: 24px 16px;
+            color: #1e2a3e;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 28px;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+            padding: 24px 20px 32px 20px;
+        }
+
+        h1 {
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: #0b3b2f;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        h1 small {
+            font-size: 0.9rem;
+            font-weight: normal;
+            color: #2c6e5c;
+            background: #e0f2ef;
+            padding: 4px 12px;
+            border-radius: 40px;
+        }
+
+        .subhead {
+            color: #4a627a;
+            border-left: 4px solid #2c9b7a;
+            padding-left: 14px;
+            margin: 16px 0 28px 0;
+            font-size: 1rem;
+        }
+
+        .offices-table {
+            width: 100%;
+            border-collapse: collapse;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            margin-bottom: 40px;
+            background: white;
+        }
+
+        .offices-table tbody tr {
+            border-bottom: 1px solid #e9edf2;
+            transition: background 0.2s;
+        }
+
+        .offices-table tbody tr:hover {
+            background: #fafcfd;
+        }
+
+        .offices-table td {
+            padding: 16px 14px;
+            vertical-align: top;
+        }
+
+        .offices-table strong {
+            font-size: 1.05rem;
+            color: #1e4663;
+            display: inline-block;
+            margin-bottom: 6px;
+        }
+
+        .offices-table a {
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .offices-table a:hover {
+            text-decoration: underline;
+        }
+
+
+        .map-section {
+            margin-top: 20px;
+        }
+
+        .map-label {
+            font-weight: 500;
+            background: #eef3fc;
+            display: inline-block;
+            padding: 6px 18px;
+            border-radius: 40px;
+            font-size: 0.9rem;
+            margin-bottom: 16px;
+            color: #005c8a;
+        }
+
+        .map-wrap {
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            border: 1px solid #e2e8f0;
+            background: #eef2f5;
+            height: 480px;
+            width: 100%;
+        }
+
+        #yandexMap {
+            width: 100%;
+            height: 100%;
+        }
+
+        .green-phone {
+            color: #1f8a4c;
+        }
+
+        footer {
+            margin-top: 36px;
+            text-align: center;
+            font-size: 0.75rem;
+            color: #6c7e97;
+            border-top: 1px solid #e2edf2;
+            padding-top: 24px;
+        }
+
+        @media (max-width: 700px) {
+            .container {
+                padding: 16px;
+            }
+            .offices-table td {
+                padding: 12px 8px;
+                display: block;
+                width: 100%;
+            }
+            .offices-table tbody tr {
+                display: block;
+                margin-bottom: 20px;
+                border: 1px solid #e2edf2;
+                border-radius: 20px;
+                padding: 10px;
+            }
+            .map-wrap {
+                height: 380px;
+            }
+        }
+    </style>
+    
+    <script src="https://api-maps.yandex.ru/2.1/?apikey=0c44f6ae-c2b4-4ebb-a36f-72ba63110e8f&lang=ru_RU" type="text/javascript"></script>
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+    <div style="width:44px;height:44px;font-size:18px;border-radius:8px;display:flex;align-items:center;justify-content:center;background:var(--green);color:white;font-weight:900;">ТНС</div>
+    <div class="sidebar-logo-text" style="margin-top:8px;">ТНС Энерго<br>Ростов-на-Дону</div>
+    <div class="sidebar-logo-sub">ПАО</div>
+  </div>
+  <nav class="sidebar-nav">
+    <a href="index.html"><span class="nav-icon">🏢</span> О компании</a>
+    <a href="news.html"><span class="nav-icon">📰</span> Новости</a>
+    <a href="currency.html"><span class="nav-icon">💱</span> Курс валют</a>
+    <a href="contacts.html"><span class="nav-icon">📍</span> Контакты</a>
+    <a href="video.html" class="active"><span class="nav-icon">🎬</span> Видео</a>
+  </nav>
+  <div class="sidebar-footer">© 2026 ПАО «ТНС энерго Ростов-на-Дону»</div>
+</aside> 
+</head>
+<body>
+<div class="container">
+    <h1>
+        📍 ТНС энерго Ростов-на-Дону
+        <small>офисы обслуживания</small>
+    </h1>
+    <div class="subhead">
+        Приём потребителей, консультации, передача показаний — все отделения на карте и в таблице
+    </div>
+
+    <table class="offices-table">
+        <tbody>
+            <tr>
+                <td><strong>Ростовское</strong><br>г. Ростов-на-Дону, ул. Максима Горького, 295<br><a href="tel:+78632868680" class="green-phone" style="color:#1f8a4c;">286-86-80</a><br>Пн–Пт 8:00–17:00</td>
+                <td><strong>Таганрогское</strong><br>г. Таганрог, ул. Ленина, 185<br><a href="tel:+78634695660" class="green-phone" style="color:#1f8a4c;">8 (8634) 695-660</a><br>Пн–Пт 8:00–17:00</td>
+                <td><strong>Новочеркасское</strong><br>г. Новочеркасск, ул. Просвещения, 111а<br><a href="tel:+78635225076" class="green-phone" style="color:#1f8a4c;">8 (8635) 225-076</a><br>Пн–Пт 8:00–17:00</td>
+            </tr>
+            <tr>
+                <td><strong>Шахтинское</strong><br>г. Шахты, пр. Победы Революции, 111<br><a href="tel:+78636224500" class="green-phone" style="color:#1f8a4c;">8 (8636) 224-500</a><br>Пн–Пт 8:00–17:00</td>
+                <td><strong>Волгодонское</strong><br>г. Волгодонск, ул. Мира, 1<br><a href="tel:+78639255432" class="green-phone" style="color:#1f8a4c;">8 (8639) 255-432</a><br>Пн–Пт 8:00–17:00</td>
+                <td><strong>Азовское</strong><br>г. Азов, ул. Московская, 3<br><a href="tel:+78634346789" class="green-phone" style="color:#1f8a4c;">8 (86342) 46-789</a><br>Пн–Пт 8:00–17:00</td>
+            </tr>
+            <tr>
+                <td><strong>Каменское</strong><br>г. Каменск-Шахтинский, ул. Советская, 1<br><a href="tel:+78636523100" class="green-phone" style="color:#1f8a4c;">8 (86365) 23-100</a><br>Пн–Пт 8:00–17:00</td>
+                <td><strong>Миллеровское</strong><br>г. Миллерово, ул. Калинина, 37<br><a href="tel:+78638622435" class="green-phone" style="color:#1f8a4c;">8 (86385) 22-435</a><br>Пн–Пт 8:00–17:00</td>
+                <td><strong>Сальское</strong><br>г. Сальск, ул. Пушкина, 37<br><a href="tel:+78637226890" class="green-phone" style="color:#1f8a4c;">8 (86372) 26-890</a><br>Пн–Пт 8:00–17:00</td>
+            </tr>
+            <tr>
+                <td colspan="3"><strong>Головной офис (доп. приём)</strong><br>г. Ростов-на-Дону, пер. Журавлёва, 47<br>Тел.: <a href="tel:+78632868680" class="green-phone" style="color:#1f8a4c;">286-86-80</a> (справочная)<br>Пн–Пт 9:00–18:00</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="map-section">
+        <div class="map-label">🗺️ Все офисы ТНС энерго на карте — нажмите на метку, чтобы увидеть адрес и телефон</div>
+        <div class="map-wrap">
+            <div id="yandexMap"></div>
+        </div>
+    </div>
+    <footer>
+        Часы работы всех отделений: Пн–Пт 8:00–17:00 (кроме головного офиса).<br>
+        Данные актуальны, карта содержит точные координаты офисов.
+    </footer>
+</div>
+
+<script>
+ 
+    window.onload = function () {
+
+        if (typeof ymaps === 'undefined') {
+            console.error('Яндекс.Карты не загрузились. Проверьте интернет или API-ключ.');
+            document.getElementById('yandexMap').innerHTML = '<div style="padding:20px; text-align:center;">⚠️ Не удалось загрузить карту. Попробуйте обновить страницу.</div>';
+            return;
+        }
+
+        ymaps.ready(initMap);
+    };
+
+    function initMap() {
+        const offices = [
+            {
+                name: "Ростовское отделение",
+                address: "г. Ростов-на-Дону, ул. Максима Горького, 295",
+                phone: "286-86-80",
+                coords: [47.2205, 39.7166]   
+            },
+            {
+                name: "Таганрогское отделение",
+                address: "г. Таганрог, ул. Ленина, 185",
+                phone: "8 (8634) 695-660",
+                coords: [47.2325, 38.9095]
+            },
+            {
+                name: "Новочеркасское отделение",
+                address: "г. Новочеркасск, ул. Просвещения, 111а",
+                phone: "8 (8635) 225-076",
+                coords: [47.4235, 40.0968]
+            },
+            {
+                name: "Шахтинское отделение",
+                address: "г. Шахты, пр. Победы Революции, 111",
+                phone: "8 (8636) 224-500",
+                coords: [47.7032, 40.2143]
+            },
+            {
+                name: "Волгодонское отделение",
+                address: "г. Волгодонск, ул. Мира, 1",
+                phone: "8 (8639) 255-432",
+                coords: [47.5143, 42.1681]
+            },
+            {
+                name: "Азовское отделение",
+                address: "г. Азов, ул. Московская, 3",
+                phone: "8 (86342) 46-789",
+                coords: [47.1068, 39.4132]
+            },
+            {
+                name: "Каменское отделение",
+                address: "г. Каменск-Шахтинский, ул. Советская, 1",
+                phone: "8 (86365) 23-100",
+                coords: [48.3182, 40.2601]
+            },
+            {
+                name: "Миллеровское отделение",
+                address: "г. Миллерово, ул. Калинина, 37",
+                phone: "8 (86385) 22-435",
+                coords: [48.9224, 40.3990]
+            },
+            {
+                name: "Сальское отделение",
+                address: "г. Сальск, ул. Пушкина, 37",
+                phone: "8 (86372) 26-890",
+                coords: [46.4762, 41.5441]
+            },
+            {
+                name: "Головной офис (пер. Журавлёва)",
+                address: "г. Ростов-на-Дону, пер. Журавлёва, 47",
+                phone: "286-86-80 (доб. 0)",
+                coords: [47.2222, 39.7010]
+            }
+        ];
+
+        const map = new ymaps.Map("yandexMap", {
+            center: [47.5, 40.5],
+            zoom: 7,
+            controls: ["zoomControl", "fullscreenControl", "typeSelector", "geolocationControl"]
+        });
+
+        
+        const placemarks = [];
+
+      
+        offices.forEach(office => {
+          
+            const balloonContent = `
+                <div style="font-family: inherit; max-width: 260px;">
+                    <strong style="font-size: 1rem; color: #1e4663;">${office.name}</strong><br>
+                    <span style="color:#2c3e50;">📍 ${office.address}</span><br>
+                    📞 <a href="tel:${office.phone.replace(/\D/g, '')}" style="color:#1f8a4c; text-decoration:none; font-weight:500;">${office.phone}</a><br>
+                    <span style="font-size:0.8rem; color:#5a6e82;">🕒 Пн–Пт 8:00–17:00</span>
+                </div>
+            `;
+
+            const placemark = new ymaps.Placemark(office.coords, {
+                balloonContent: balloonContent,
+                hintContent: office.name
+            }, {
+                preset: 'islands#greenDotIconWithCaption',  
+                iconCaption: office.name.split(' ')[0]      
+            });
+
+            placemarks.push(placemark);
+            map.geoObjects.add(placemark);
+        });
+
+      
+        if (placemarks.length) {
+            const bounds = map.geoObjects.getBounds();
+            if (bounds) {
+                map.setBounds(bounds, {
+                    checkZoomRange: true,
+                    zoomMargin: 50  
+                });
+            } else { 
+                map.setCenter([47.5, 41.2], 7);
+            }
+        }
+
+
+        map.events.add('click', function () {
+          
+        });
+    }
+</script>
+</body>
+</html>

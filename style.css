@@ -1,0 +1,235 @@
+/* ===== ТНС Энерго Ростов-на-Дону — Общие стили ===== */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=PT+Serif:ital,wght@0,400;0,700;1,400&display=swap');
+
+:root {
+  --green: #2db13b;
+  --green-dark: #1a8a27;
+  --green-light: #e8f7ea;
+  --black: #1a1a1a;
+  --gray: #6b6b6b;
+  --gray-light: #f4f6f4;
+  --white: #ffffff;
+  --sidebar-width: 220px;
+  --border: #d8e8da;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Montserrat', sans-serif;
+  background: var(--white);
+  color: var(--black);
+  display: flex;
+  min-height: 100vh;
+}
+
+/* ===== SIDEBAR (меню вариант 3 — слева, прокручивается) ===== */
+.sidebar {
+  width: var(--sidebar-width);
+  background: var(--black);
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+}
+
+.sidebar-logo {
+  padding: 24px 20px 20px;
+  border-bottom: 1px solid #333;
+}
+
+.sidebar-logo img {
+  width: 100%;
+  max-width: 140px;
+}
+
+.sidebar-logo-text {
+  color: var(--green);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.3;
+  margin-top: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.sidebar-logo-sub {
+  color: #aaa;
+  font-size: 10px;
+  font-weight: 400;
+  margin-top: 2px;
+}
+
+nav.sidebar-nav {
+  padding: 16px 0;
+  flex: 1;
+}
+
+nav.sidebar-nav a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 20px;
+  color: #ccc;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+  transition: background 0.18s, color 0.18s;
+  border-left: 3px solid transparent;
+}
+
+nav.sidebar-nav a:hover {
+  background: #2a2a2a;
+  color: var(--green);
+  border-left-color: var(--green);
+}
+
+nav.sidebar-nav a.active {
+  background: #1e3320;
+  color: var(--green);
+  border-left-color: var(--green);
+}
+
+nav.sidebar-nav a .nav-icon {
+  font-size: 16px;
+  width: 20px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.sidebar-footer {
+  padding: 16px 20px;
+  border-top: 1px solid #333;
+  color: #666;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+/* ===== MAIN CONTENT ===== */
+.main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.page-header {
+  background: var(--white);
+  border-bottom: 2px solid var(--green);
+  padding: 16px 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.page-header h1 {
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--black);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.page-content {
+  padding: 40px;
+  flex: 1;
+}
+
+/* ===== КНОПКА НАВЕРХ ===== */
+#btn-top {
+  position: fixed;
+  bottom: 32px;
+  right: 32px;
+  width: 48px;
+  height: 48px;
+  background: var(--green);
+  color: white;
+  border: none;
+  border-radius: 50%;
+  font-size: 22px;
+  cursor: pointer;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 16px rgba(45,177,59,0.35);
+  z-index: 9999;
+  transition: background 0.2s, transform 0.2s;
+  text-decoration: none;
+}
+#btn-top:hover { background: var(--green-dark); transform: translateY(-2px); }
+#btn-top.visible { display: flex; }
+
+/* ===== УТИЛИТЫ ===== */
+.green { color: var(--green); }
+.bold { font-weight: 700; }
+.italic { font-style: italic; }
+.underline { text-decoration: underline; }
+
+.section-title {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--black);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 20px;
+  padding-bottom: 10px;
+  border-bottom: 3px solid var(--green);
+  display: inline-block;
+}
+
+/* ===== CARDS ===== */
+.card {
+  background: var(--gray-light);
+  border-radius: 8px;
+  padding: 24px;
+  border: 1px solid var(--border);
+  margin-bottom: 20px;
+}
+
+/* ===== HERO banner ===== */
+.hero {
+  background: linear-gradient(135deg, #0a1a0c 0%, #1a3320 60%, #0f2a15 100%);
+  color: white;
+  padding: 60px 40px;
+  margin: -40px -40px 40px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -10%;
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(45,177,59,0.15) 0%, transparent 70%);
+}
+
+.hero h2 {
+  font-size: 36px;
+  font-weight: 800;
+  text-transform: uppercase;
+  line-height: 1.2;
+  margin-bottom: 16px;
+  position: relative;
+}
+
+.hero h2 span { color: var(--green); }
+
+.hero p {
+  font-size: 15px;
+  color: #aaa;
+  max-width: 600px;
+  line-height: 1.7;
+  position: relative;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  body { flex-direction: column; }
+  .sidebar { width: 100%; flex-direction: row; flex-wrap: wrap; }
+  .page-content { padding: 20px; }
+  .hero { margin: -20px -20px 24px; padding: 32px 20px; }
+  .hero h2 { font-size: 24px; }
+}
